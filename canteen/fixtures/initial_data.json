@@ -1,0 +1,246 @@
+[
+{
+  "model": "canteen.stall",
+  "pk": 1,
+  "fields": {
+    "name": "Casa Pastil",
+    "letter": "A",
+    "description": "Affordable Pastil",
+    "image": "stalls/casa_pastil_6meYeL5.png"
+  }
+},
+{
+  "model": "canteen.stall",
+  "pk": 2,
+  "fields": {
+    "name": "Siomai King",
+    "letter": "B",
+    "description": "Ang Hari ng Siomai",
+    "image": "stalls/siomai_king_IyLuAZM.png"
+  }
+},
+{
+  "model": "canteen.stallstaff",
+  "pk": 1,
+  "fields": {
+    "user": 2,
+    "stall": 1
+  }
+},
+{
+  "model": "canteen.stallstaff",
+  "pk": 2,
+  "fields": {
+    "user": 3,
+    "stall": 2
+  }
+},
+{
+  "model": "canteen.menuitem",
+  "pk": 1,
+  "fields": {
+    "stall": 1,
+    "name": "Chicken Pastil - Original",
+    "price": "25.00",
+    "image": "menu/pastil_original_t5FptPv.png",
+    "is_available": true
+  }
+},
+{
+  "model": "canteen.menuitem",
+  "pk": 2,
+  "fields": {
+    "stall": 1,
+    "name": "Chicken Pastil - Spicy",
+    "price": "25.00",
+    "image": "menu/pastil_spicy_0Kb6e4R.png",
+    "is_available": true
+  }
+},
+{
+  "model": "canteen.menuitem",
+  "pk": 3,
+  "fields": {
+    "stall": 1,
+    "name": "Double Rice with Pastil and 1 Fried Egg",
+    "price": "65.00",
+    "image": "menu/pastil_combo_a_iS9mI2N.png",
+    "is_available": true
+  }
+},
+{
+  "model": "canteen.menuitem",
+  "pk": 4,
+  "fields": {
+    "stall": 1,
+    "name": "Double Rice with Pastil and 1 Boiled Egg",
+    "price": "65.00",
+    "image": "menu/pastil_combo_b_HJjRuQv.png",
+    "is_available": true
+  }
+},
+{
+  "model": "canteen.menuitem",
+  "pk": 5,
+  "fields": {
+    "stall": 1,
+    "name": "Coke",
+    "price": "17.00",
+    "image": "menu/coca_cola_5Eow7KI.png",
+    "is_available": true
+  }
+},
+{
+  "model": "canteen.menuitem",
+  "pk": 6,
+  "fields": {
+    "stall": 1,
+    "name": "Mountain Dew",
+    "price": "17.00",
+    "image": "menu/mountain_dew_fjcoQDz.png",
+    "is_available": true
+  }
+},
+{
+  "model": "canteen.menuitem",
+  "pk": 7,
+  "fields": {
+    "stall": 1,
+    "name": "Extra Egg",
+    "price": "15.00",
+    "image": "menu/extra_egg_ZDSqTuk.png",
+    "is_available": true
+  }
+},
+{
+  "model": "canteen.menuitem",
+  "pk": 8,
+  "fields": {
+    "stall": 1,
+    "name": "Extra Rice",
+    "price": "15.00",
+    "image": "menu/extra_rice_1LQYwAe.png",
+    "is_available": true
+  }
+},
+{
+  "model": "canteen.menuitem",
+  "pk": 9,
+  "fields": {
+    "stall": 2,
+    "name": "Shanghai Siomai",
+    "price": "35.00",
+    "image": "menu/shanghai_siomai_N6OajTi.png",
+    "is_available": true
+  }
+},
+{
+  "model": "canteen.menuitem",
+  "pk": 10,
+  "fields": {
+    "stall": 2,
+    "name": "Hong Kong Siomai",
+    "price": "35.00",
+    "image": "menu/hongkong_siomai_oMnolUY.png",
+    "is_available": true
+  }
+},
+{
+  "model": "canteen.menuitem",
+  "pk": 11,
+  "fields": {
+    "stall": 2,
+    "name": "Chicken Siomai",
+    "price": "35.00",
+    "image": "menu/chicken_siomai_cSOM9aG.png",
+    "is_available": true
+  }
+},
+{
+  "model": "canteen.menuitem",
+  "pk": 12,
+  "fields": {
+    "stall": 2,
+    "name": "Japanese Siomai",
+    "price": "35.00",
+    "image": "menu/japanese_siomai_nbN3hZi.png",
+    "is_available": true
+  }
+},
+{
+  "model": "canteen.menuitem",
+  "pk": 13,
+  "fields": {
+    "stall": 2,
+    "name": "Black Gulaman",
+    "price": "15.00",
+    "image": "menu/black_gulaman_OS3jAkE.png",
+    "is_available": true
+  }
+},
+{
+  "model": "canteen.menuitem",
+  "pk": 14,
+  "fields": {
+    "stall": 2,
+    "name": "Bottled Water",
+    "price": "15.00",
+    "image": "menu/bottled_water_EzDhm3G.png",
+    "is_available": false
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$GI3VfpAw31sfHnho4Ovue7$t+hXi1XxzDadtoUqvaZxddeb6ZrfoOphiXIb58h0taI=",
+    "last_login": "2026-11-26T14:01:47.356Z",
+    "is_superuser": true,
+    "username": "admin",
+    "first_name": "",
+    "last_name": "",
+    "email": "admin@gmail.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-11-26T13:08:43.169Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 2,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$NEDRt55y0Iy809zX9y6yhD$Czs5qqiZD1HFPNR5GF2jnOmpkZ7Y+B9og0YYikA2PD4=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "casa_staff",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-29T13:10:49.292Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 3,
+  "fields": {
+    "password": "pbkdf2_sha256$1500000$S9G2pl6Jzl7OsAXwv7YmvW$zM08IGEPEoefD+JM6D546yaq+/CVqMLIXTnNQwLXygc=",
+    "last_login": null,
+    "is_superuser": false,
+    "username": "siomai_staff",
+    "first_name": "",
+    "last_name": "",
+    "email": "",
+    "is_staff": false,
+    "is_active": true,
+    "date_joined": "2026-11-29T13:11:24.258Z",
+    "groups": [],
+    "user_permissions": []
+  }
+}
+]
