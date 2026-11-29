@@ -1,0 +1,32 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Canteen Ordering{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  {% block page_css %}{% endblock %}
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <a href="{% url 'main' %}" class="site-title">Canteen Ordering</a>
+      <a href="{% url 'cart' %}" class="cart-link">Cart</a>
+    </div>
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Pickup only. Payment is simulated.</p>
+    </div>
+  </footer>
+
+  {% block page_js %}{% endblock %}
+</body>
+</html>

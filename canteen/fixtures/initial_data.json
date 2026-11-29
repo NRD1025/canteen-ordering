@@ -43,7 +43,7 @@
     "name": "Chicken Pastil - Original",
     "price": "25.00",
     "image": "menu/pastil_original_t5FptPv.png",
-    "is_available": true
+    "is_available": false
   }
 },
 {
@@ -98,7 +98,7 @@
     "name": "Mountain Dew",
     "price": "17.00",
     "image": "menu/mountain_dew_fjcoQDz.png",
-    "is_available": true
+    "is_available": false
   }
 },
 {
@@ -186,7 +186,7 @@
     "name": "Bottled Water",
     "price": "15.00",
     "image": "menu/bottled_water_EzDhm3G.png",
-    "is_available": false
+    "is_available": true
   }
 },
 {
@@ -212,7 +212,7 @@
   "pk": 2,
   "fields": {
     "password": "pbkdf2_sha256$1500000$NEDRt55y0Iy809zX9y6yhD$Czs5qqiZD1HFPNR5GF2jnOmpkZ7Y+B9og0YYikA2PD4=",
-    "last_login": null,
+    "last_login": "2026-11-29T19:38:03.980Z",
     "is_superuser": false,
     "username": "casa_staff",
     "first_name": "",
@@ -230,7 +230,7 @@
   "pk": 3,
   "fields": {
     "password": "pbkdf2_sha256$1500000$S9G2pl6Jzl7OsAXwv7YmvW$zM08IGEPEoefD+JM6D546yaq+/CVqMLIXTnNQwLXygc=",
-    "last_login": null,
+    "last_login": "2026-11-29T18:04:01.269Z",
     "is_superuser": false,
     "username": "siomai_staff",
     "first_name": "",

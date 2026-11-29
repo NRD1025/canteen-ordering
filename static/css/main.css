@@ -1,0 +1,98 @@
+/* ===== main.css: Main page only. Mobile first (375px). ===== */
+
+/* ----- Intro ----- */
+.main-intro {
+  margin-bottom: 24px;
+}
+.main-intro h1 {
+  font-size: 1.5rem;
+}
+.main-intro p {
+  margin: 0;
+}
+
+/* ----- Sections ----- */
+.main-section {
+  margin-top: 32px;
+}
+.main-section h2 {
+  font-size: 1.25rem;
+}
+
+/* ----- Stall cards ----- */
+.main-stall-card {
+  padding: 0;
+  overflow: hidden;
+}
+.main-stall-image {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: var(--border);
+}
+.main-stall-body {
+  padding: var(--space);
+}
+.main-stall-body h2 {
+  margin-bottom: 4px;
+}
+.main-stall-body p {
+  margin: 0 0 var(--space);
+}
+
+/* ----- Current orders ----- */
+.main-order-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+.main-order-item {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8px 12px;
+}
+.main-order-ticket {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+.main-order-item .badge {
+  justify-self: end;
+}
+.main-order-stall {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.main-order-link {
+  justify-self: end;
+  padding: 8px 16px;
+}
+
+/* ----- Track my order ----- */
+.main-track-card p {
+  margin: 0 0 var(--space);
+}
+.main-track-form .btn {
+  width: 100%;
+}
+
+.main-track-error { color: var(--danger); font-weight: 600; }
+
+/* ===== Bigger screens ===== */
+@media (min-width: 768px) {
+  .main-intro h1 {
+    font-size: 2rem;
+  }
+  .main-stall-body {
+    padding: 20px;
+  }
+  .main-track-card {
+    max-width: 520px;
+  }
+  .main-track-form .btn {
+    width: auto;
+  }
+}

@@ -1,0 +1,86 @@
+{% extends "canteen/base.html" %}
+{% load static %}
+
+{% block title %}Checkout | Canteen Ordering{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{% static 'css/checkout.css' %}">{% endblock %}
+
+{% block content %}
+  <header class="checkout-header">
+    <h1 class="checkout-title">Checkout</h1>
+    <p class="checkout-subtitle text-muted">Review your order and choose how to pay</p>
+  </header>
+
+  <section class="checkout-summary card" aria-label="Order summary">
+    <h2 class="checkout-summary-heading">Order summary</h2>
+    <p class="checkout-summary-stall text-muted">{{ stall.name }}</p>
+
+    <ul class="checkout-summary-list">
+      {% for row in rows %}
+      <!-- REPEAT: summary item -->
+      <li class="checkout-summary-item">
+        <div class="checkout-summary-info">
+          <span class="checkout-summary-name">{{ row.item.name }}</span>
+          <span class="checkout-summary-qty text-muted">Quantity: {{ row.quantity }} × ₱{{ row.item.price|floatformat:2 }}</span>
+        </div>
+        <span class="checkout-summary-price">₱{{ row.line_total|floatformat:2 }}</span>
+      </li>
+      <!-- END REPEAT -->
+      {% endfor %}
+    </ul>
+
+    <div class="checkout-summary-total">
+      <span class="checkout-total-label">Total</span>
+      <span class="checkout-total-amount">₱{{ total|floatformat:2 }}</span>
+    </div>
+  </section>
+
+  <form method="post" action="{% url 'checkout' %}" class="checkout-form">
+    {% csrf_token %}
+
+    <div class="form-group">
+      <label for="customer_name">Name (optional)</label>
+      <input type="text" id="customer_name" name="customer_name" maxlength="100" placeholder="e.g. Juan">
+    </div>
+
+    <fieldset class="form-group checkout-pay">
+      <legend>Payment method</legend>
+
+      <label class="checkout-pay-option">
+        <input type="radio" name="payment_method" value="cash" checked>
+        <span class="checkout-pay-tile">
+          <span class="checkout-pay-icon" aria-hidden="true">₱</span>
+          <span class="checkout-pay-text">
+            <span class="checkout-pay-name">Cash</span>
+            <span class="checkout-pay-hint text-muted">Pay at the counter when you pick up</span>
+          </span>
+        </span>
+      </label>
+
+      <label class="checkout-pay-option">
+        <input type="radio" name="payment_method" value="card">
+        <span class="checkout-pay-tile">
+          <span class="checkout-pay-icon" aria-hidden="true">💳</span>
+          <span class="checkout-pay-text">
+            <span class="checkout-pay-name">Card</span>
+            <span class="checkout-pay-hint text-muted">Simulated card payment on your phone</span>
+          </span>
+        </span>
+      </label>
+
+      <label class="checkout-pay-option">
+        <input type="radio" name="payment_method" value="gcash">
+        <span class="checkout-pay-tile">
+          <span class="checkout-pay-icon" aria-hidden="true">📱</span>
+          <span class="checkout-pay-text">
+            <span class="checkout-pay-name">GCash</span>
+            <span class="checkout-pay-hint text-muted">Simulated GCash payment on your phone</span>
+          </span>
+        </span>
+      </label>
+    </fieldset>
+
+    <p class="checkout-note text-muted">Payment is simulated. Nothing will be charged.</p>
+
+    <button type="submit" class="btn btn-block">Place order</button>
+  </form>
+{% endblock %}

@@ -1,0 +1,83 @@
+{% extends "canteen/base.html" %}
+{% load static %}
+
+{% block title %}Order Receipt | Canteen Ordering{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{% static 'css/receipt.css' %}">{% endblock %}
+
+{% block content %}
+  {% static 'images/placeholder.svg' as placeholder %}
+
+  <section class="receipt-page">
+    <div class="receipt-success">
+      <div class="receipt-success-icon" aria-hidden="true">✓</div>
+      <p class="receipt-eyebrow">ORDER CONFIRMATION</p>
+      <h1>Order placed!</h1>
+      <p class="text-muted">Thank you for ordering from {{ order.stall.name }}. Keep your ticket number ready for pickup.</p>
+    </div>
+
+    <section class="receipt-ticket card">
+      <div class="receipt-ticket-heading">
+        <div>
+          <span class="receipt-small-label">YOUR TICKET NUMBER</span>
+          <p class="receipt-ticket-number">{{ order.ticket_number }}</p>
+        </div>
+        <span class="receipt-ticket-icon" aria-hidden="true">🍽️</span>
+      </div>
+      <div class="receipt-ticket-divider"></div>
+      <div class="receipt-reference">
+        <span class="receipt-small-label">REFERENCE CODE</span>
+        <strong>{{ order.reference_code }}</strong>
+        <p class="text-muted">Save this code or take a screenshot. You need it to track your order.</p>
+      </div>
+    </section>
+
+    <section class="receipt-status-card card">
+      <div>
+        <span class="receipt-small-label">CURRENT ORDER STATUS</span>
+        <h2>Your order status</h2>
+      </div>
+      <!-- Status options: Pending, Confirmed, Preparing, Ready, Completed, Cancelled -->
+      <span id="order-status" class="badge badge-{{ order.status }}"
+            data-status-url="{% url 'order_status' order.reference_code %}">{{ order.get_status_display }}</span>
+    </section>
+
+    <section class="receipt-details card">
+      <div class="receipt-details-heading">
+        <div>
+          <h2>Order details</h2>
+          <p class="text-muted">{{ order.stall.name }}</p>
+        </div>
+        <span class="receipt-order-tag">{{ order.items.count }} item{{ order.items.count|pluralize }}</span>
+      </div>
+
+      <div class="receipt-items">
+        {% for oi in order.items.all %}
+        <!-- REPEAT: receipt item -->
+        <div class="receipt-item">
+          <div class="receipt-item-photo"><img src="{% if oi.menu_item.image %}{{ oi.menu_item.image.url }}{% else %}{{ placeholder }}{% endif %}" alt="{{ oi.menu_item.name }}"></div>
+          <div class="receipt-item-copy"><h3>{{ oi.menu_item.name }}</h3><p class="text-muted">Quantity: {{ oi.quantity }} × ₱{{ oi.price|floatformat:2 }}</p></div>
+          <strong>₱{{ oi.line_total|floatformat:2 }}</strong>
+        </div>
+        <!-- END REPEAT -->
+        {% endfor %}
+      </div>
+
+      <div class="receipt-total">
+        <span>Total amount</span>
+        <strong>₱{{ order.total|floatformat:2 }}</strong>
+      </div>
+
+      <div class="receipt-meta">
+        <div><span>Customer</span><strong>{{ order.customer_name|default:"Guest" }}</strong></div>
+        <div><span>Payment method</span><strong>{{ order.get_payment_method_display }}</strong></div>
+        <div><span>Date</span><strong>{{ order.created_at|date:"M j, Y" }}</strong></div>
+        <div><span>Time</span><strong>{{ order.created_at|time:"g:i A" }}</strong></div>
+      </div>
+    </section>
+
+    <a href="{% url 'main' %}" class="btn btn-block receipt-home-btn">Back to main page</a>
+    <p class="receipt-note text-muted">Pickup only. Payment is simulated.</p>
+  </section>
+{% endblock %}
+
+{% block page_js %}<script src="{% static 'js/receipt.js' %}"></script>{% endblock %}

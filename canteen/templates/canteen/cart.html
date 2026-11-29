@@ -1,0 +1,108 @@
+{% extends "canteen/base.html" %}
+{% load static %}
+
+{% block title %}Your Cart | Canteen Ordering{% endblock %}
+{% block page_css %}<link rel="stylesheet" href="{% static 'css/cart.css' %}">{% endblock %}
+
+{% block content %}
+  {% static 'images/placeholder.svg' as placeholder %}
+
+  <section class="cart-page">
+    <div class="cart-page-heading">
+      <div>
+        {% if stall %}<p class="cart-eyebrow">{{ stall.name|upper }}</p>{% endif %}
+        <h1>Your cart</h1>
+        <p class="text-muted">Review your delicious picks before checkout.</p>
+      </div>
+      <div class="cart-heading-mark" aria-hidden="true">🛒</div>
+    </div>
+
+    {% for message in messages %}
+    <div class="cart-warning" role="alert">
+      <span class="cart-warning-symbol" aria-hidden="true">!</span>
+      <p>{{ message }}</p>
+    </div>
+    {% endfor %}
+
+    {% if rows %}
+    <div class="cart-stall-card card">
+      <div class="cart-stall-avatar" aria-hidden="true">🍽️</div>
+      <div class="cart-stall-copy">
+        <span class="cart-small-label">ORDERING FROM</span>
+        <h2>{{ stall.name }}</h2>
+        <p class="text-muted">{{ stall.description }}</p>
+      </div>
+      <span class="cart-stall-tag">{{ count }} item{{ count|pluralize }}</span>
+    </div>
+
+    {% if conflict %}
+    <div class="cart-warning" role="alert">
+      <span class="cart-warning-symbol" aria-hidden="true">!</span>
+      <p>Your cart has items from another stall. Clear the cart first.</p>
+    </div>
+    {% endif %}
+
+    <section class="cart-content-card card" aria-label="Cart items">
+      <div class="cart-section-heading">
+        <div>
+          <h2>Order items</h2>
+          <p class="text-muted">Check the quantity and price of each meal.</p>
+        </div>
+        <span class="cart-count-pill">{{ count }} item{{ count|pluralize }}</span>
+      </div>
+
+      {% for row in rows %}
+      <!-- REPEAT: cart row -->
+      <article class="cart-row">
+        <div class="cart-meal-photo">
+          <img src="{% if row.item.image %}{{ row.item.image.url }}{% else %}{{ placeholder }}{% endif %}" alt="{{ row.item.name }}">
+        </div>
+        <div class="cart-meal-details">
+          <h3>{{ row.item.name }}</h3>
+          <p class="text-muted">₱{{ row.item.price|floatformat:2 }} <span class="cart-each">each</span></p>
+        </div>
+        <div class="cart-quantity">
+          <span class="cart-small-label">QUANTITY</span>
+          <strong>{{ row.quantity }}</strong>
+        </div>
+        <div class="cart-line-price">
+          <span class="cart-small-label">SUBTOTAL</span>
+          <strong>₱{{ row.line_total|floatformat:2 }}</strong>
+        </div>
+        <form method="post" action="{% url 'cart' %}" class="cart-remove-form">
+          {% csrf_token %}
+          <input type="hidden" name="item_id" value="{{ row.item.id }}">
+          <button type="submit" name="action" value="remove" class="btn btn-secondary">Remove</button>
+        </form>
+      </article>
+      <!-- END REPEAT -->
+      {% endfor %}
+
+      <div class="cart-summary">
+        <div>
+          <span class="cart-small-label">TOTAL AMOUNT</span>
+          <p class="text-muted">Pickup only · Payment is simulated</p>
+        </div>
+        <strong>₱{{ total|floatformat:2 }}</strong>
+      </div>
+
+      <div class="cart-actions">
+        <form method="post" action="{% url 'cart' %}">
+          {% csrf_token %}
+          <button type="submit" name="action" value="clear" class="btn btn-danger">Clear cart</button>
+        </form>
+        <a href="{% url 'checkout' %}" class="btn cart-checkout-btn">Proceed to checkout <span aria-hidden="true">→</span></a>
+      </div>
+    </section>
+
+    {% else %}
+    <!-- EMPTY CART STATE -->
+    <section class="cart-empty-state card">
+      <div class="cart-empty-icon" aria-hidden="true">🛍️</div>
+      <h2>Your cart is empty</h2>
+      <p class="text-muted">You haven't added any meals yet. Browse the stalls and choose your favorites.</p>
+      <a href="{% url 'main' %}" class="btn">Back to stalls</a>
+    </section>
+    {% endif %}
+  </section>
+{% endblock %}

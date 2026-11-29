@@ -1,0 +1,64 @@
+{% extends "canteen/base.html" %}
+{% load static %}
+
+{% block page_css %}<link rel="stylesheet" href="{% static 'css/main.css' %}">{% endblock %}
+
+{% block content %}
+  {% static 'images/placeholder.svg' as placeholder %}
+
+  <section class="main-intro">
+    <h1>Choose a stall to start ordering</h1>
+    <p class="text-muted">Pick a stall, add your food to the cart, and get a ticket number for pickup.</p>
+  </section>
+
+  <section class="main-section">
+    <div class="grid grid-2">
+      {% for stall in stalls %}
+      <article class="card main-stall-card">
+        <img class="main-stall-image" src="{% if stall.image %}{{ stall.image.url }}{% else %}{{ placeholder }}{% endif %}" alt="{{ stall.name }}">
+        <div class="main-stall-body">
+          <h2>{{ stall.name }}</h2>
+          <p class="text-muted">{{ stall.description }}</p>
+          <a href="{% url 'stall_detail' stall.id %}" class="btn btn-block">View menu</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="main-section">
+    <h2>Your current orders</h2>
+    {% if current_orders %}
+    <ul class="main-order-list">
+      {% for order in current_orders %}
+      <li class="card main-order-item">
+        <span class="main-order-ticket">{{ order.ticket_number }}</span>
+        <span class="badge badge-{{ order.status }}">{{ order.get_status_display }}</span>
+        <span class="main-order-stall text-muted">{{ order.stall.name }}</span>
+        <a href="{% url 'receipt' order.reference_code %}" class="btn btn-secondary main-order-link">View receipt</a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="text-muted">No active orders on this phone yet.</p>
+    {% endif %}
+  </section>
+
+  <section class="main-section">
+    <h2>Track my order</h2>
+    <div class="card main-track-card">
+      <p class="text-muted">Lost your receipt page? Enter your reference code to find your order.</p>
+      {% if track_error %}
+      <p class="main-track-error" role="alert">{{ track_error }}</p>
+      {% endif %}
+      <form class="main-track-form" method="post" action="{% url 'track_order' %}">
+        {% csrf_token %}
+        <div class="form-group">
+          <label for="reference_code">Reference code</label>
+          <input type="text" id="reference_code" name="reference_code">
+        </div>
+        <button type="submit" class="btn">Track order</button>
+      </form>
+    </div>
+  </section>
+{% endblock %}
