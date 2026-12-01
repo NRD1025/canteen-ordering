@@ -45,7 +45,7 @@ import requests
 # ----------------------------------------------------------------------------
 # SETTINGS (change these in one place)
 # ----------------------------------------------------------------------------
-SERVER_URL = "http://127.0.0.1:8000"   # the only place the server URL lives
+SERVER_URL = "http://10.38.138.79:8000"   # the only place the server URL lives
 USE_MOCK = False                        # True = fake data, False = real Django API
 REFRESH_MS = 5000                      # auto-refresh every 5 seconds
 TIMEOUT = 5                            # seconds before a request gives up
@@ -602,7 +602,7 @@ class DashboardFrame(tk.Frame):
     def on_select(self):
         order = self.selected_order()
         if order is None:
-            for key, lbl in self.detail.values():
+            for key, lbl in self.detail.items():
                 lbl.config(text="-")
             self.detail["status"].config(bg="white", fg=TEXT, padx=0, pady=0)
             allowed = []
